@@ -9,9 +9,21 @@ as a DevOps portfolio project.
 
 ## Screenshots
 
-![All 5 services running locally — live booking flow through the API gateway (register → flights → booking → payment CAPTURED → notification queued)](docs/screenshots/booking-flow.png)
+![All 5 services running locally: live booking flow through the API gateway, payment captured](docs/screenshots/booking-flow.png)
 
-*All 5 services running locally — live booking flow through the API gateway (register → flights → booking → payment CAPTURED → notification queued).*
+*All 5 services running locally: live booking flow through the API gateway, payment captured.*
+
+![Health status of all five services plus flights served through the gateway](docs/screenshots/services-status.png)
+
+*Health status of all five services plus flights served through the gateway.*
+
+![Microservices architecture behind the API gateway](docs/screenshots/architecture.png)
+
+*Microservices architecture behind the API gateway.*
+
+![Kubernetes scaling design with HPA, probes and rolling updates](docs/screenshots/kubernetes-scaling.png)
+
+*Kubernetes scaling design with HPA, probes and rolling updates.*
 
 ## Results
 
