@@ -1,0 +1,51 @@
+services:
+  api-gateway:
+    build: ./services/api-gateway
+    image: flight-api-gateway:local
+    ports:
+      - "4000:4000"
+    environment:
+      PORT: "4000"
+      AUTH_URL: http://auth:4001
+      BOOKING_URL: http://booking:4002
+      PAYMENT_URL: http://payment:4003
+      NOTIFICATION_URL: http://notification:4004
+    depends_on:
+      - auth
+      - booking
+      - payment
+      - notification
+    restart: unless-stopped
+  auth:
+    build: ./services/auth
+    image: flight-auth:local
+    ports:
+      - "4001:4001"
+    environment:
+      PORT: "4001"
+      AUTH_SECRET: local-dev-secret-change-me
+    restart: unless-stopped
+  booking:
+    build: ./services/booking
+    image: flight-booking:local
+    ports:
+      - "4002:4002"
+    environment:
+      PORT: "4002"
+    restart: unless-stopped
+  payment:
+    build: ./services/payment
+    image: flight-payment:local
+    ports:
+      - "4003:4003"
+    environment:
+      PORT: "4003"
+    restart: unless-stopped
+  notification:
+    build: ./services/notification
+    image: flight-notification:local
+    ports:
+      - "4004:4004"
+    environment:
+      PORT: "4004"
+    restart: unless-stopped

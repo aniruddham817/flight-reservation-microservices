@@ -1,0 +1,17 @@
+node_modules/
+npm-debug.log*
+.env
+.env.*
+!.env.example
+coverage/
+dist/
+build/
+.DS_Store
+.idea/
+.vscode/
+*.log
+*.tgz
+.terraform/
+*.tfstate
+*.tfstate.backup
+kubeconfig

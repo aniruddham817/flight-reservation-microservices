@@ -1,0 +1,9 @@
+{
+  "name": "api-gateway-service",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Single entry point that routes to the services",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "check": "node --check server.js" },
+  "engines": { "node": ">=18" }
+}
