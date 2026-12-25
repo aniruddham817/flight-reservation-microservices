@@ -7,6 +7,12 @@ orchestrated on Kubernetes with horizontal pod autoscaling.
 Built by **Aniruddha Mule** ([@aniruddham817](https://github.com/aniruddham817))
 as a DevOps portfolio project.
 
+## Screenshots
+
+![All 5 services running locally — live booking flow through the API gateway (register → flights → booking → payment CAPTURED → notification queued)](docs/screenshots/booking-flow.png)
+
+*All 5 services running locally — live booking flow through the API gateway (register → flights → booking → payment CAPTURED → notification queued).*
+
 ## Results
 
 From my resume for this project:
