@@ -29,14 +29,19 @@ function health(res) {
 // Demo-only auth, in memory. Use a proper identity provider in production.
 const crypto = require('crypto');
 const users = new Map();
+// No committed default secret: use AUTH_SECRET from the environment, or an
+// ephemeral per-process secret for local demo runs (tokens die on restart).
+const AUTH_SECRET = process.env.AUTH_SECRET || crypto.randomBytes(32).toString('hex');
+if (!process.env.AUTH_SECRET) {
+  console.warn('AUTH_SECRET not set - using an ephemeral local-dev secret');
+}
 function hashPassword(password, salt) {
   return crypto.scryptSync(password, salt, 32).toString('hex');
 }
 function issueToken(user) {
   const payload = Buffer.from(JSON.stringify(
     { sub: user.id, email: user.email, exp: Date.now() + 60 * 60 * 1000 })).toString('base64url');
-  const secret = process.env.AUTH_SECRET || 'local-dev-secret-change-me';
-  const signature = crypto.createHmac('sha256', secret).update(payload).digest('base64url');
+  const signature = crypto.createHmac('sha256', AUTH_SECRET).update(payload).digest('base64url');
   return `${payload}.${signature}`;
 }
 const server = http.createServer(async (req, res) => {

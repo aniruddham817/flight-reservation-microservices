@@ -22,13 +22,18 @@ spec:
     spec:
       containers:
         - name: auth
-          image: docker.io/aniruddham817/flight-auth:latest
+          image: docker.io/aniruddham817/flight-auth:1.0.0  # CI replaces this with an immutable build tag
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 4001
           env:
             - name: PORT
               value: "4001"
+            - name: AUTH_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: flight-secrets
+                  key: AUTH_SECRET
           envFrom:
             - configMapRef:
                 name: flight-config

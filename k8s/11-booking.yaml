@@ -22,7 +22,7 @@ spec:
     spec:
       containers:
         - name: booking
-          image: docker.io/aniruddham817/flight-booking:latest
+          image: docker.io/aniruddham817/flight-booking:1.0.0  # CI replaces this with an immutable build tag
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 4002

@@ -22,7 +22,7 @@ spec:
     spec:
       containers:
         - name: payment
-          image: docker.io/aniruddham817/flight-payment:latest
+          image: docker.io/aniruddham817/flight-payment:1.0.0  # CI replaces this with an immutable build tag
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 4003

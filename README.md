@@ -126,6 +126,7 @@ Requirements: Docker with the Compose plugin.
 ```bash
 git clone https://github.com/aniruddham817/flight-reservation-microservices.git
 cd flight-reservation-microservices
+cp .env.example .env   # set AUTH_SECRET (openssl rand -hex 32); Compose fails fast without it
 docker compose up --build
 ```
 
@@ -160,6 +161,10 @@ its own with `node services/<name>/server.js`.
 Prerequisites: a cluster with `kubectl` configured and metrics-server
 installed (required by the HPA). Build and push the images first, then
 update the `image:` fields in `k8s/1*.yaml` to your registry.
+The auth service reads `AUTH_SECRET` from a `flight-secrets` Secret (see
+`k8s/secret.example.yaml` for the create command) - never commit a real
+value. Manifests pin immutable `1.0.0` tags; CI should replace them with
+per-build tags.
 
 ```bash
 for svc in api-gateway auth booking payment notification; do
